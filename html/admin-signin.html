@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign In - EliteStays</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/admin-signin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: var(--bg-color); display: flex; flex-direction: column; min-height: 100vh;">
+
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-building-user"></i> EliteStays
+            </a>
+            <a href="index.html" style="color: var(--text-muted);"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </header>
+
+    <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+        <div class="signin-container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h1 class="gradient-text">Admin Portal</h1>
+                <p style="color: var(--text-muted);">Sign in to manage bookings and rooms</p>
+            </div>
+
+            <form id="admin-signin-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="email" class="form-control" placeholder="Admin gmail account" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label for="password">Password</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" class="form-control" placeholder="Admin password" required>
+                    </div>
+                </div>
+
+                <div id="error-message" style="color: #EF4444; font-size: 0.875rem; margin-bottom: 1rem; display: none; text-align: center;">
+                    Invalid username or password.
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Sign In <i class="fa-solid fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                    </button>
+                    <button type="button" class="btn" style="width: 100%; justify-content: center; background: transparent; border: 1px solid var(--border-color); color: var(--text-main);" onclick="sessionStorage.setItem('adminLoggedIn', 'true'); window.location.href='admin.html';">
+                        Visit (For Reference) <i class="fa-solid fa-eye" style="margin-left: 0.5rem;"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem; color: var(--text-muted);">
+                Authorized Personnel Only
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/admin-signin.js"></script>
+</body>
+
+</html>

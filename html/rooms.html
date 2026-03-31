@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & Availability - EliteStays</title>
+    <meta name="description"
+        content="Browse our available hostel rooms, check pricing, and book your stay for the upcoming semester.">
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-building-user"></i> EliteStays
+            </a>
+            <button class="menu-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html" class="active">Rooms</a>
+                <a href="amenities.html">Facilities</a>
+                <a href="mess.html">Mess</a>
+                <a href="location.html">Location</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin-signin.html" class="btn btn-primary"><i class="fa-solid fa-user-shield" style="margin-right: 0.5rem;"></i> Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div style="background: var(--surface-color); padding: 3rem 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Choose Your Space</h1>
+            <p style="color: var(--text-muted); font-size: 1.125rem;">Explore our student-friendly rooms designed for
+                comfort and focus.</p>
+        </div>
+    </div>
+
+    <main class="container catalog">
+        <!-- Filters Sidebar -->
+        <!-- Rationale: Filter values explicitly map to the CMS dummy data to create a viable dynamic experience -->
+        <aside class="filters-sidebar">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.25rem;">Filters</h3>
+                <button id="reset-filters"
+                    style="background:none; border:none; color:var(--primary); cursor:pointer; font-size:0.875rem;">Reset</button>
+            </div>
+
+            <div class="filter-group">
+                <h4>Room Type</h4>
+                <label><input type="checkbox" class="filter-type" value="single"> Single Room</label>
+                <label><input type="checkbox" class="filter-type" value="double"> Double Sharing</label>
+                <label><input type="checkbox" class="filter-type" value="dorm"> Dormitory (3+ beds)</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Amenities</h4>
+                <label><input type="checkbox" class="filter-ac"> Air Conditioning</label>
+                <label><input type="checkbox" class="filter-bath" value="attached"> Attached Bathroom</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <input type="range" id="price-range" min="5000" max="25000" step="1000" value="25000"
+                    style="width: 100%;">
+                <div
+                    style="display:flex; justify-content:space-between; font-size:0.875rem; color:var(--text-muted); margin-top:0.5rem;">
+                    <span>₹5,000</span>
+                    <span id="price-val-display">Up to ₹25,000</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Catalog Content -->
+        <div class="catalog-content">
+            <div class="catalog-header">
+                <span id="results-count" style="color: var(--text-muted); font-weight: 500;">Showing all rooms</span>
+                <select id="sort-rooms" class="form-control" style="width: auto;">
+                    <option value="recommended">Recommended</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="room-grid" id="catalog-rooms">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3
+                        style="color:var(--primary); font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fa-solid fa-building-user"></i> EliteStays
+                    </h3>
+                    <p style="color: #9CA3AF; margin-top: 1rem;">Premium student living redefining standard college
+                        accommodation.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="rooms.html">View Rooms</a></li>
+                        <li><a href="mess.html">Meal Plans</a></li>
+                        <li><a href="amenities.html">Facilities</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-phone" style="width: 20px;"></i> +91 98765 43210</li>
+                        <li><i class="fa-brands fa-whatsapp" style="width: 20px;"></i> Chat on WhatsApp</li>
+                        <li><i class="fa-solid fa-location-dot" style="width: 20px;"></i> Knowledge Park</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 EliteStays Hostel. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Page specific logic for rooms catalog
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('catalog-rooms');
+            const countDisplay = document.getElementById('results-count');
+            const priceRange = document.getElementById('price-range');
+            const priceValDisplay = document.getElementById('price-val-display');
+            const sortSelect = document.getElementById('sort-rooms');
+
+            const typeFilters = document.querySelectorAll('.filter-type');
+            const acFilter = document.querySelector('.filter-ac');
+            const bathFilters = document.querySelectorAll('.filter-bath');
+            const resetBtn = document.getElementById('reset-filters');
+
+            const renderCatalog = () => {
+                // Collect filter values
+                const selectedTypes = Array.from(typeFilters).filter(cb => cb.checked).map(cb => cb.value);
+                const requiresAc = acFilter.checked;
+                const selectedBaths = Array.from(bathFilters).filter(cb => cb.checked).map(cb => cb.value);
+                const maxPrice = parseInt(priceRange.value);
+
+                // Filter
+                let filteredRooms = roomsData.filter(room => {
+                    if (selectedTypes.length > 0 && !selectedTypes.includes(room.type)) return false;
+                    if (requiresAc && !room.ac) return false;
+                    if (selectedBaths.length > 0 && !selectedBaths.includes(room.bathroom)) return false;
+                    if (room.price > maxPrice) return false;
+                    return true;
+                });
+
+                // Sort
+                const sortVal = sortSelect.value;
+                if (sortVal === 'price-low') {
+                    filteredRooms.sort((a, b) => a.price - b.price);
+                } else if (sortVal === 'price-high') {
+                    filteredRooms.sort((a, b) => b.price - a.price);
+                }
+
+                // Render
+                container.innerHTML = '';
+                if (filteredRooms.length === 0) {
+                    container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding: 4rem 0;"><h3 style="color:var(--text-muted);">No rooms found matching your criteria.</h3></div>';
+                    countDisplay.textContent = '0 rooms found';
+                    return;
+                }
+
+                countDisplay.textContent = `Showing ${filteredRooms.length} room(s)`;
+
+                filteredRooms.forEach(room => {
+                    const card = document.createElement('div');
+                    card.className = 'room-card animate-fade-in';
+                    const badgeClass = room.available < 5 ? 'badge-limited' : 'badge-available';
+                    const badgeText = room.available < 5 ? `Only ${room.available} Left` : 'Available';
+
+                    card.innerHTML = `
+            <div class="room-img-wrapper">
+                <img src="${room.images[0]}" alt="${room.title}" class="room-img" loading="lazy">
+            </div>
+            <div class="room-content">
+              <div class="room-header">
+                <div>
+                  <h3 class="room-title">${room.title}</h3>
+                  <span class="${badgeClass}">${badgeText}</span>
+                </div>
+                <div class="room-price">
+                  <div class="price-val">${formatPrice(room.price)}</div>
+                  <div class="price-label">per/mo</div>
+                </div>
+              </div>
+              <div class="room-specs">
+                <span class="spec-item"><i class="fa-solid fa-bed"></i> ${room.beds} Bed</span>
+                <span class="spec-item"><i class="fa-solid fa-wind"></i> ${room.ac ? 'AC' : 'Non-AC'}</span>
+                <span class="spec-item"><i class="fa-solid fa-shower"></i> ${room.bathroom === 'attached' ? 'Attached' : 'Shared'}</span>
+              </div>
+              <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:1.5rem; flex-grow:1;">Includes: ${room.amenities.join(', ')}</p>
+              <a href="room-detail.html?id=${room.id}" class="btn btn-primary" style="width:100%;">View & Book</a>
+            </div>
+          `;
+                    container.appendChild(card);
+                });
+            };
+
+            // Event Listeners
+            typeFilters.forEach(cb => cb.addEventListener('change', renderCatalog));
+            acFilter.addEventListener('change', renderCatalog);
+            bathFilters.forEach(cb => cb.addEventListener('change', renderCatalog));
+            sortSelect.addEventListener('change', renderCatalog);
+
+            priceRange.addEventListener('input', (e) => {
+                priceValDisplay.textContent = `Up to ₹${parseInt(e.target.value).toLocaleString('en-IN')}`;
+                renderCatalog();
+            });
+
+            resetBtn.addEventListener('click', () => {
+                typeFilters.forEach(cb => cb.checked = false);
+                acFilter.checked = false;
+                bathFilters.forEach(cb => cb.checked = false);
+                priceRange.value = 25000;
+                priceValDisplay.textContent = `Up to ₹25,000`;
+                sortSelect.value = 'recommended';
+                renderCatalog();
+            });
+
+            // Initial render
+            if (container) {
+                // Pre-fill from URL params if coming from Homepage
+                const params = new URLSearchParams(window.location.search);
+                const initType = params.get('type');
+                const initAc = params.get('ac');
+
+                if (initType) {
+                    typeFilters.forEach(cb => {
+                        if (cb.value === initType) cb.checked = true;
+                    });
+                }
+                if (initAc === 'true') {
+                    acFilter.checked = true;
+                }
+
+                renderCatalog();
+            }
+        });
+    </script>
+</body>
+
+</html>

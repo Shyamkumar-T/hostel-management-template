@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - EliteStays</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: var(--bg-color);">
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo"><i class="fa-solid fa-building-user"></i> EliteStays</a>
+            <button class="menu-toggle" aria-label="Toggle Menu" id="mobile-menu-btn"><i
+                    class="fa-solid fa-bars"></i></button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="amenities.html">Facilities</a>
+                <a href="mess.html">Mess</a>
+                <a href="location.html">Location</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin-signin.html" class="btn btn-primary"><i class="fa-solid fa-user-shield" style="margin-right: 0.5rem;"></i> Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <div style="background: var(--surface-color); padding: 3rem 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Frequently Asked Questions</h1>
+            <p style="color: var(--text-muted); font-size: 1.125rem;">Everything you need to know about living at
+                EliteStays.</p>
+        </div>
+    </div>
+
+    <main class="container" style="padding: 4rem 1.5rem; max-width: 800px;">
+        <!-- Rationale: FAQ preemptively addresses support inquiries and parents' last-minute doubts -->
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <details
+                style="background: var(--surface-color); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); cursor: pointer;">
+                <summary
+                    style="font-weight: 600; font-size: 1.125rem; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                    What is included in the monthly rent?
+                    <i class="fa-solid fa-chevron-down" style="color: var(--primary);"></i>
+                </summary>
+                <p
+                    style="color: var(--text-muted); padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--border-color);">
+                    The monthly rent covers your fully furnished room, unlimited high-speed Wi-Fi, daily housekeeping,
+                    access to all common facilities (gym, lounge, library), and 24/7 security. Electricity and mess
+                    (food) are billed separately.
+                </p>
+            </details>
+
+            <details
+                style="background: var(--surface-color); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); cursor: pointer;">
+                <summary
+                    style="font-weight: 600; font-size: 1.125rem; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                    Can I book a room for just 1 semester?
+                    <i class="fa-solid fa-chevron-down" style="color: var(--primary);"></i>
+                </summary>
+                <p
+                    style="color: var(--text-muted); padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--border-color);">
+                    Yes, we offer 6-month leases for single semesters, but priority is given to 11-month (academic year)
+                    leases. Six-month leases may carry a 5% premium.
+                </p>
+            </details>
+
+            <details
+                style="background: var(--surface-color); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); cursor: pointer;">
+                <summary
+                    style="font-weight: 600; font-size: 1.125rem; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                    When is the security deposit refunded?
+                    <i class="fa-solid fa-chevron-down" style="color: var(--primary);"></i>
+                </summary>
+                <p
+                    style="color: var(--text-muted); padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--border-color);">
+                    Your deposit is refunded directly to your bank account within 15 working days after your official
+                    check-out, provided there is no unpaid electricity bill or damage to the room's fixtures.
+                </p>
+            </details>
+
+            <details
+                style="background: var(--surface-color); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); cursor: pointer;">
+                <summary
+                    style="font-weight: 600; font-size: 1.125rem; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                    Are parents allowed to stay overnight?
+                    <i class="fa-solid fa-chevron-down" style="color: var(--primary);"></i>
+                </summary>
+                <p
+                    style="color: var(--text-muted); padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--border-color);">
+                    Guest rooms for parents are available on the ground floor for a nominal fee per night, subject to
+                    availability. Out of respect for roommates, no guests are permitted to stay overnight in student
+                    rooms.
+                </p>
+            </details>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="footer-bottom">&copy; 2026 EliteStays Hostel.</div>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

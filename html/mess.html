@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Plans & Mess - EliteStays</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: var(--bg-color);">
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo"><i class="fa-solid fa-building-user"></i> EliteStays</a>
+            <button class="menu-toggle" aria-label="Toggle Menu" id="mobile-menu-btn"><i
+                    class="fa-solid fa-bars"></i></button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="amenities.html">Facilities</a>
+                <a href="mess.html" class="active">Mess</a>
+                <a href="location.html">Location</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin-signin.html" class="btn btn-primary"><i class="fa-solid fa-user-shield" style="margin-right: 0.5rem;"></i> Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <div style="background: var(--surface-color); padding: 3rem 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Hygienic, Homely Meals</h1>
+            <p style="color: var(--text-muted); font-size: 1.125rem;">Nutritious food cooked with care. 100% Vegetarian
+                kitchen.</p>
+        </div>
+    </div>
+
+    <main class="container" style="padding: 4rem 1.5rem;">
+        <!-- Rationale: Explicitly state the opt-in nature and price to manage expectations -->
+        <div
+            style="background: var(--surface-color); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 4rem; text-align: center; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Full Board Meal Plan</h2>
+            <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem;">₹4,500 <span
+                    style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">/ month</span></div>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Includes Breakfast, Lunch, Evening Snacks with
+                Tea/Coffee, and Dinner. Opt-in or opt-out on a monthly basis.</p>
+        </div>
+
+        <h2 style="font-size: 2rem; margin-bottom: 2rem; text-align: center;">Sample Weekly Menu</h2>
+        <div
+            style="overflow-x: auto; background: var(--surface-color); border-radius: var(--radius); box-shadow: var(--shadow-sm);">
+            <table style="width: 100%; text-align: left; border-collapse: collapse; min-width: 800px;">
+                <thead>
+                    <tr class="mess_time" style="background: #F3F4F6; border-bottom: 2px solid var(--border-color);">
+                        <th style="padding: 1rem;">Day</th>
+                        <th style="padding: 1rem;">Breakfast (7:30 - 9:30 AM)</th>
+                        <th style="padding: 1rem;">Lunch (1:00 - 3:00 PM)</th>
+                        <th style="padding: 1rem;">Snacks (5:00 - 6:30 PM)</th>
+                        <th style="padding: 1rem;">Dinner (8:00 - 10:00 PM)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding: 1rem; font-weight: 600;">Monday</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Poha, Jalebi, Milk/Tea</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Rajma Masala, Rice, Roti, Salad</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Samosa, Tea/Coffee</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Aloo Gobi, Dal Tadka, Roti, Rice</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding: 1rem; font-weight: 600;">Tuesday</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Idli, Sambar, Chutney</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Kadi Pakora, Jeera Rice, Roti</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Mix Pakoda, Tea</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Matar Paneer, Mixed Veg, Roti</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1rem; font-weight: 600;">Wednesday</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Aloo Paratha, Curd, Pickle</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Chole Bhature, Onion Salad</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Maggi, Coffee</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Palak Paneer, Dal Makhani, Naan</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding: 1rem; font-weight: 600;">Thursday</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Upma, Coconut Chutney, Tea</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Rajma Masala, Jeera Rice, Roti</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Bread Pakora, Coffee</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Kofta Curry, Mix Veg, Rice, Roti</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding: 1rem; font-weight: 600;">Friday</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Uttapam, Sambar, Milk</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Kadi Pakora, Rice, Roti, Salad</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Pani Puri, Tea</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Mutter Paneer, Dal Fry, Roti, Gulab Jamun
+                        </td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding: 1rem; font-weight: 600;">Saturday</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Methi Paratha, Curd, Pickle</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Puri Bhaji, Boondi Raita</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Pav Bhaji, Coffee</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Veg Biryani, Salan, Raita</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1rem; font-weight: 600;">Sunday</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Masala Dosa, Sambar, Chutney</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Paneer Butter Masala, Butter Naan, Jeera
+                            Rice</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Samosa Chat, Tea</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">Dal Tadka, Aloo Jeera, Rice, Roti, Ice
+                            Cream</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="footer-bottom">&copy; 2026 EliteStays Hostel.</div>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

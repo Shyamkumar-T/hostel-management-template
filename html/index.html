@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Off-Campus Student Hostel</title>
+    <meta name="description"
+        content="A safe, premium, and affordable off-campus hostel. Fully furnished AC rooms, high-quality mess, fast Wi-Fi, and top-tier security.">
+
+    <!-- Rationale: Preloading fonts and using local variables for faster LCP and rendering -->
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sticky Header -->
+    <!-- Rationale: Keeps navigation and "Book Now" CTA constantly available, reducing booking friction -->
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-building-user"></i> EliteStays
+            </a>
+            <button class="menu-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="amenities.html">Facilities</a>
+                <a href="mess.html">Mess</a>
+                <a href="location.html">Location</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin-signin.html" class="btn btn-primary"><i class="fa-solid fa-user-shield" style="margin-right: 0.5rem;"></i> Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero" id="hero-section">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-container">
+                <div class="hero-content animate-fade-in" id="hero-content">
+                    <span class="hero-tag"><i class="fa-solid fa-gem" style="color: #60A5FA;"></i> Premium Off-Campus
+                        Living</span>
+                    <h1>Focus on your <span class="gradient-text">Future</span>.<br>We'll handle the rest.</h1>
+                    <p>Experience the most secure, fully-serviced modern student accommodation. Step into a community
+                        designed for your academic success and comfort.</p>
+                    <div class="hero-actions">
+                        <a href="rooms.html" class="btn btn-primary">Find Your Room</a>
+                        <a href="location.html" class="btn btn-outline">See Transport Info</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Availability Widget -->
+        <!-- Rationale: Placed immediately after hero to capture high-intent users looking for specific dates -->
+        <div class="container">
+            <div class="availability-widget animate-fade-in">
+                <div class="form-group">
+                    <label for="user-type">Who is booking?</label>
+                    <select id="user-type" class="form-control" onchange="toggleFields('index')">
+                        <option value="" selected disabled>Select User Type</option>
+                        <option value="student">Student</option>
+                        <option value="parent">Parent/Guardian</option>
+                    </select>
+                </div>
+
+                <!-- Student Fields -->
+                <div class="form-group student-field" style="display:none;">
+                    <label for="move-in">Move-in Date</label>
+                    <input type="date" id="move-in" class="form-control" title="Select move-in date">
+                </div>
+                <div class="form-group student-field" style="display:none;">
+                    <label for="duration">Duration</label>
+                    <select id="duration" class="form-control">
+                        <option value="6">1 Semester (6 Months)</option>
+                        <option value="12">1 Year (2 Semesters) - 10% OFF</option>
+                    </select>
+                </div>
+
+                <!-- Parent Fields -->
+                <div class="form-group parent-field" style="display:none;">
+                    <label for="check-in">Check-in Date</label>
+                    <input type="date" id="check-in" class="form-control">
+                </div>
+                <div class="form-group parent-field" style="display:none;">
+                    <label for="check-out">Check-out Date</label>
+                    <input type="date" id="check-out" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="room-type">Room Type</label>
+                    <select id="room-type" class="form-control">
+                        <option value="any">Any Configuration</option>
+                        <option value="single">Single Room</option>
+                        <option value="double">Double Sharing</option>
+                        <option value="dorm">Dormitory</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ac-pref">AC Preference</label>
+                    <select id="ac-pref" class="form-control">
+                        <option value="any">No Preference</option>
+                        <option value="ac">AC Rooms Only</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="searchRooms()">Check Availability</button>
+            </div>
+        </div>
+
+        <!-- Featured Rooms -->
+        <!-- Rationale: Quick preview of inventory to entice users to enter booking funnel -->
+        <section class="rooms-preview">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Our Rooms</h2>
+                    <p>Find the perfect space that fits your budget and lifestyle.</p>
+                </div>
+
+                <div class="room-grid" id="homepage-rooms">
+                    <!-- Populated by data.js -->
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="rooms.html" class="btn btn-outline">View All Options</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlights / Value Proposition -->
+        <!-- Rationale: Addresses primary parent concerns early: Price transparency, location convenience, and food/safety -->
+        <!-- Highlights / Value Proposition -->
+        <section class="features">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="gradient-text">Why Choose EliteStays?</h2>
+                    <p>We provide a friction-less living experience so you can maximize your college years.</p>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-bus"></i></div>
+                        <h3>Free Campus Shuttle</h3>
+                        <p>15-minute dedicated AC shuttle loops directly to major college gates. Never miss an early
+                            class.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>24/7 Premium Security</h3>
+                        <p>Biometric entry, 30+ CCTV cameras, and a live-in warden ensure a completely secure
+                            environment.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <h3>Chef-Prepared Meals</h3>
+                        <p>FSSAI-approved kitchen serving 4 nutritious meals daily. Custom meal plans available.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3
+                        style="color:var(--primary); font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fa-solid fa-building-user"></i> EliteStays
+                    </h3>
+                    <p style="color: #9CA3AF; margin-top: 1rem;">Premium student living redefining standard college
+                        accommodation.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="rooms.html">View Rooms</a></li>
+                        <li><a href="mess.html">Meal Plans</a></li>
+                        <li><a href="amenities.html">Facilities</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Policies</h3>
+                    <ul>
+                        <li><a href="rules.html">House Rules</a></li>
+                        <li><a href="pricing.html">Pricing & Refund Info</a></li>
+                        <li><a href="security.html">Safety & Security</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-phone" style="width: 20px;"></i> +91 98765 43210</li>
+                        <li><i class="fa-brands fa-whatsapp" style="width: 20px;"></i> Chat on WhatsApp</li>
+                        <li><i class="fa-solid fa-location-dot" style="width: 20px;"></i> 123 Student Avenue, Knowledge
+                            Park</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 EliteStays Hostel. All rights reserved. Built for students.
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Scrollytelling & Data -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../js/data.js"></script>
+    
+    <script>
+        window.toggleFields = function (context) {
+            const isIndex = context === 'index';
+            const userTypeSelect = document.getElementById(isIndex ? 'user-type' : 'detail-user-type');
+            if (!userTypeSelect) return;
+
+            const userType = (userTypeSelect.value || '').toLowerCase();
+            const studentFields = document.querySelectorAll(isIndex ? '.student-field' : '.student-field-detail');
+            const parentFields = document.querySelectorAll(isIndex ? '.parent-field' : '.parent-field-detail');
+
+            studentFields.forEach(el => {
+                el.style.display = (userType === 'student') ? (isIndex ? 'flex' : 'block') : 'none';
+                const inputs = el.querySelectorAll('input, select');
+                inputs.forEach(input => input.required = (userType === 'student'));
+            });
+
+            parentFields.forEach(el => {
+                el.style.display = (userType === 'parent') ? (isIndex ? 'flex' : 'block') : 'none';
+                const inputs = el.querySelectorAll('input, select');
+                inputs.forEach(input => input.required = (userType === 'parent'));
+            });
+        };
+    </script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

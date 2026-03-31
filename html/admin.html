@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EliteStays</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Admin Specific Styling */
+        body {
+            background-color: #F3F4F6;
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: #111827;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 2rem 1rem;
+        }
+
+        .admin-main {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .admin-nav a {
+            padding: 0.75rem 1rem;
+            color: #9CA3AF;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: #1F2937;
+            color: white;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            background: #F9FAFB;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .status-waiting { background: #FEF3C7; color: #D97706; }
+        .status-confirmed { background: #DBEAFE; color: #2563EB; }
+        .status-staying { background: #D1FAE5; color: #059669; }
+        .status-completed { background: #E5E7EB; color: #4B5563; }
+        .status-cancelled { background: #FEE2E2; color: #DC2626; }
+        .status-noshow { background: #FCE7F3; color: #DB2777; }
+
+        .payment-pending { background: #FEE2E2; color: #DC2626; }
+        .payment-partial { background: #FEF3C7; color: #D97706; }
+        .payment-paid { background: #D1FAE5; color: #059669; }
+
+        /* Filters Bar */
+        .filters-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            min-width: 150px;
+        }
+        .filter-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        .filter-group select, .filter-group input {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.875rem;
+            outline: none;
+        }
+
+        /* Modal Overlay */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(17, 24, 39, 0.7);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Modal Content */
+        .drawer {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+        .drawer-overlay.active .drawer {
+            transform: scale(1);
+        }
+
+        .drawer-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(249, 250, 251, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2;
+        }
+
+        .drawer-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .drawer-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: #F9FAFB;
+            position: sticky;
+            bottom: 0;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .info-label { font-size: 0.75rem; color: #6B7280; text-transform: uppercase; font-weight: 600; }
+        .info-val { font-size: 0.875rem; color: #111827; font-weight: 500; }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #D1D5DB;
+            color: #111827;
+        }
+        .btn-outline:hover {
+            background: #F3F4F6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div
+            style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: white; padding-left: 1rem;">
+            <i class="fa-solid fa-building-user"></i> EliteStays
+        </div>
+        <nav class="admin-nav" id="sidebar-nav">
+            <a href="#" onclick="switchTab('dashboard')" class="nav-item active" id="nav-dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="#" onclick="switchTab('rooms')" class="nav-item" id="nav-rooms"><i class="fa-solid fa-bed"></i> Rooms Management</a>
+            <a href="#" onclick="switchTab('bookings')" class="nav-item" id="nav-bookings"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
+            <a href="#" onclick="switchTab('guests')" class="nav-item" id="nav-guests"><i class="fa-solid fa-users"></i> Guests</a>
+            <a href="#" onclick="switchTab('settings')" class="nav-item" id="nav-settings"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="index.html" style="margin-top: 2rem; color: #F87171;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        
+        <!-- DASHBOARD TAB -->
+        <div id="tab-dashboard" class="admin-tab active" style="display: block;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="font-size: 2rem;">Dashboard Overview</h1>
+                <button class="btn btn-primary" onclick="switchTab('bookings')">Manage Bookings <i class="fa-solid fa-arrow-right" style="margin-left: 0.5rem;"></i></button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+                <!-- Total Bookings -->
+                <div class="stat-card">
+                    <div>
+                        <div style="color: var(--text-muted); font-size: 0.875rem; font-weight: 600; text-transform: uppercase;">Total Active Bookings</div>
+                        <div id="stat-total-bookings" style="font-size: 2rem; font-weight: 700; margin-top: 0.25rem; color: #111827;">0</div>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #EEF2FF; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <i class="fa-solid fa-book"></i></div>
+                </div>
+                <!-- Check-ins -->
+                <div class="stat-card">
+                    <div>
+                        <div style="color: var(--text-muted); font-size: 0.875rem; font-weight: 600; text-transform: uppercase;">Today's Check-ins</div>
+                        <div id="stat-check-ins" style="font-size: 2rem; font-weight: 700; margin-top: 0.25rem; color: #111827;">0</div>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #ECFDF5; color: #059669; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <i class="fa-solid fa-door-open"></i></div>
+                </div>
+                <!-- Check-outs -->
+                <div class="stat-card">
+                    <div>
+                        <div style="color: var(--text-muted); font-size: 0.875rem; font-weight: 600; text-transform: uppercase;">Today's Check-outs</div>
+                        <div id="stat-check-outs" style="font-size: 2rem; font-weight: 700; margin-top: 0.25rem; color: #111827;">0</div>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #FEE2E2; color: #DC2626; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <i class="fa-solid fa-door-closed"></i></div>
+                </div>
+                <!-- Occupied -->
+                <div class="stat-card">
+                    <div>
+                        <div style="color: var(--text-muted); font-size: 0.875rem; font-weight: 600; text-transform: uppercase;">Occupied Beds</div>
+                        <div id="stat-occupied" style="font-size: 2rem; font-weight: 700; margin-top: 0.25rem; color: #111827;">0</div>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #F3F4F6; color: #4B5563; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <i class="fa-solid fa-bed"></i></div>
+                </div>
+                <!-- Available -->
+                <div class="stat-card">
+                    <div>
+                        <div style="color: var(--text-muted); font-size: 0.875rem; font-weight: 600; text-transform: uppercase;">Available Beds</div>
+                        <div id="stat-available" style="font-size: 2rem; font-weight: 700; margin-top: 0.25rem; color: #111827;">120</div>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #E0F2FE; color: #0284C7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <i class="fa-solid fa-bed-pulse"></i></div>
+                </div>
+                <!-- Pending Payments -->
+                <div class="stat-card">
+                    <div>
+                        <div style="color: var(--text-muted); font-size: 0.875rem; font-weight: 600; text-transform: uppercase;">Pending Payments</div>
+                        <div id="stat-pending-payments" style="font-size: 2rem; font-weight: 700; margin-top: 0.25rem; color: #111827;">0</div>
+                    </div>
+                    <div style="width: 48px; height: 48px; background: #FEF3C7; color: #D97706; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <i class="fa-solid fa-money-bill-wave"></i></div>
+                </div>
+            </div>
+            
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow-sm);">
+                <h2 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--text-main);">Quick Actions</h2>
+                <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem;">Manage day-to-day operations or navigate to specific modules to handle guest requirements.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="switchTab('bookings')">View All Bookings</button>
+                    <button class="btn btn-outline" onclick="downloadReportsCSV()">Generate Reports</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROOMS TAB -->
+        <div id="tab-rooms" class="admin-tab" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="font-size: 2rem;">Rooms Management</h1>
+                <button class="btn btn-primary" onclick="alert('Module locked for demo')"><i class="fa-solid fa-plus" style="margin-right: 0.5rem;"></i> Add Room</button>
+            </div>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Room Category</th>
+                        <th>Occupancy Type</th>
+                        <th>AC/Non-AC</th>
+                        <th>Monthly Rent</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-rooms-list">
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- BOOKINGS TAB -->
+        <div id="tab-bookings" class="admin-tab" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h1 style="font-size: 2rem;">All Bookings</h1>
+                <button class="btn btn-primary" onclick="window.location.href='index.html'"><i class="fa-solid fa-plus"></i> New Booking</button>
+            </div>
+            
+            <div class="filters-bar">
+                <div class="filter-group" style="flex-grow: 1;">
+                    <label>Search Guest / Phone</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-search" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="text" id="filter-search" class="form-control" style="padding-left: 2.5rem;" placeholder="Search names or phones..." oninput="filterBookings()">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label style="color:#6B7280;">Booking Status</label>
+                    <select id="filter-status" onchange="filterBookings()" style="color: #111827;">
+                        <option value="all">All Statuses</option>
+                        <option value="Waiting">Waiting</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Staying">Staying</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Completed (Vacated)">Completed (Vacated)</option>
+                        <option value="Prior Vacated">Prior Vacated</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="Evicted">Evicted</option>
+                        <option value="No Show">No Show</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Payment</label>
+                    <select id="filter-payment" onchange="filterBookings()">
+                        <option value="all">All Payments</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Partially Paid">Partially Paid</option>
+                        <option value="Paid">Paid</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Guest Info</th>
+                        <th>Dates</th>
+                        <th>Room/Bed</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-all-bookings-list">
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- GUESTS TAB -->
+        <div id="tab-guests" class="admin-tab" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 style="font-size: 2rem;">Guests Directory</h1>
+            </div>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Guest Name</th>
+                        <th>Email Address</th>
+                        <th>Phone Number</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-guests-list">
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div id="tab-settings" class="admin-tab" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem;">
+                <h1 style="font-family: var(--font-heading); font-size: 2.25rem; font-weight: 800; color: #191c1d; letter-spacing: -0.02em;">System Settings</h1>
+            </div>
+
+            <div style="background: #ffffff; padding: 3rem; border-radius: 16px; box-shadow: 0 12px 40px rgba(25, 28, 29, 0.04); max-width: 500px; border: 1px solid #f0f1f2;">
+                <div style="margin-bottom: 2.5rem;">
+                    <h2 style="font-size: 1.5rem; font-weight: 700; color: #191c1d; margin-bottom: 0.5rem;">Security Credentials</h2>
+                    <p style="color: #454652; font-size: 0.875rem; line-height: 1.5;">Update your administrative access details. Changes will take effect immediately.</p>
+                </div>
+
+                <form id="update-credentials-form" onsubmit="event.preventDefault(); updateCredentials();">
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #454652; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Admin Email</label>
+                        <input type="email" id="new-email" required placeholder="Enter new email" style="width: 100%; padding: 0.875rem 1rem; background: #f3f4f5; border: 1px solid transparent; border-radius: 8px; font-size: 0.875rem; color: #191c1d; transition: all 0.2s ease; outline: none; box-sizing: border-box;" onfocus="this.style.background='#ffffff'; this.style.border='1px solid rgba(57, 73, 171, 0.3)'; this.style.boxShadow='0 0 0 3px rgba(57, 73, 171, 0.1)';" onblur="this.style.background='#f3f4f5'; this.style.border='1px solid transparent'; this.style.boxShadow='none';">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 2.5rem;">
+                        <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #454652; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">New Password</label>
+                        <input type="password" id="new-password" required placeholder="Enter a secure password" style="width: 100%; padding: 0.875rem 1rem; background: #f3f4f5; border: 1px solid transparent; border-radius: 8px; font-size: 0.875rem; color: #191c1d; transition: all 0.2s ease; outline: none; box-sizing: border-box;" onfocus="this.style.background='#ffffff'; this.style.border='1px solid rgba(57, 73, 171, 0.3)'; this.style.boxShadow='0 0 0 3px rgba(57, 73, 171, 0.1)';" onblur="this.style.background='#f3f4f5'; this.style.border='1px solid transparent'; this.style.boxShadow='none';">
+                    </div>
+
+                    <div id="credential-msg" style="margin-bottom: 1.5rem; font-size: 0.875rem; display: none; padding: 0.75rem; border-radius: 6px; background: #ECFDF5; color: #065F46; font-weight: 500;"></div>
+                    
+                    <button type="submit" style="width: 100%; padding: 0.875rem; background: linear-gradient(135deg, #1e3093 0%, #3949ab 100%); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: transform 0.1s ease, box-shadow 0.2s ease; box-shadow: 0 4px 12px rgba(57, 73, 171, 0.2);" onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 6px 16px rgba(57, 73, 171, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(57, 73, 171, 0.2)';">Update Credentials</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Booking Drawer -->
+        <div id="booking-drawer-overlay" class="drawer-overlay" onclick="closeDrawer(event)">
+            <div class="drawer" onclick="event.stopPropagation()">
+                <div class="drawer-header">
+                    <div>
+                        <h2 id="drawer-title" style="font-size: 1.25rem; margin-bottom: 0.25rem; color: #111827;">Booking Details</h2>
+                        <div id="drawer-badges" style="display: flex; gap: 0.5rem;"></div>
+                    </div>
+                    <button onclick="closeDrawer()" style="background: transparent; border: none; font-size: 1.25rem; cursor: pointer; color: #6B7280;"><i class="fa-solid fa-times"></i></button>
+                </div>
+                <div class="drawer-body">
+                    <input type="hidden" id="drawer-hidden-id">
+                    
+                    <h3 style="font-size: 0.875rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Guest Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item"><span class="info-label">Full Name</span><span class="info-val" id="drawer-guest-name">-</span></div>
+                        <div class="info-item"><span class="info-label">Phone</span><span class="info-val" id="drawer-phone">-</span></div>
+                        <div class="info-item"><span class="info-label">Email</span><span class="info-val" id="drawer-email">-</span></div>
+                    </div>
+
+                    <h3 style="font-size: 0.875rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Stay Details</h3>
+                    <div class="info-grid">
+                        <div class="info-item"><span class="info-label">Check-in</span><span class="info-val" id="drawer-checkin">-</span></div>
+                        <div class="info-item"><span class="info-label">Check-out</span><span class="info-val" id="drawer-checkout">-</span></div>
+                        <div class="info-item"><span class="info-label">Room Type</span><span class="info-val" id="drawer-room-type">-</span></div>
+                        <div class="info-item"><span class="info-label">Assigned Bed</span><span class="info-val" id="drawer-assigned">-</span></div>
+                    </div>
+
+                    <h3 style="font-size: 0.875rem; color: #6B7280; text-transform: uppercase; margin-bottom: 1rem; border-bottom: 1px solid #E5E7EB; padding-bottom: 0.5rem;">Management Actions</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #E5E7EB; padding: 1rem; border-radius: 8px;">
+                            <div>
+                                <div style="font-size: 0.75rem; color: #6B7280; text-transform: uppercase;">Booking Status</div>
+                                <div id="drawer-action-status" style="font-weight: 600; font-size: 1rem; color: #111827;">-</div>
+                            </div>
+                            <button class="btn btn-outline" onclick="openUpdatePopup('status')">Update Status</button>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #E5E7EB; padding: 1rem; border-radius: 8px;">
+                            <div>
+                                <div style="font-size: 0.75rem; color: #6B7280; text-transform: uppercase;">Payment Status</div>
+                                <div id="drawer-action-payment" style="font-weight: 600; font-size: 1rem; color: #111827;">-</div>
+                            </div>
+                            <button class="btn btn-outline" onclick="openUpdatePopup('payment')">Record Payment</button>
+                        </div>
+                    
+                        <div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #E5E7EB; padding: 1rem; border-radius: 8px;">
+                            <div>
+                                <div style="font-size: 0.75rem; color: #6B7280; text-transform: uppercase;">Assigned Room/Bed</div>
+                                <div id="drawer-action-room" style="font-weight: 600; font-size: 1rem; color: #111827;">-</div>
+                            </div>
+                            <button class="btn btn-outline" onclick="openUpdatePopup('room')">Assign Area</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generic Update Popup Overlay -->
+        <div id="update-popup-overlay" class="drawer-overlay" style="z-index: 2000;" onclick="closeUpdatePopup(event)">
+            <div class="drawer" style="max-width: 400px; max-height: max-content; padding: 1.5rem;" onclick="event.stopPropagation()">
+                <h3 id="update-popup-title" style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #111827;">Update</h3>
+                <input type="hidden" id="update-popup-id">
+                <input type="hidden" id="update-popup-type">
+                
+                <div id="update-popup-content" style="margin-bottom: 1.5rem;">
+                    <!-- Injected dynamically based on type -->
+                </div>
+        
+                <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                    <button class="btn btn-outline" style="border: none;" onclick="closeUpdatePopup()">Cancel</button>
+                    <button class="btn btn-primary" onclick="confirmUpdatePopup()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>

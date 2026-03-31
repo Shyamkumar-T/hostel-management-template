@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facilities & Amenities - EliteStays</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: var(--bg-color);">
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo"><i class="fa-solid fa-building-user"></i> EliteStays</a>
+            <button class="menu-toggle" aria-label="Toggle Menu" id="mobile-menu-btn"><i
+                    class="fa-solid fa-bars"></i></button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="amenities.html" class="active">Facilities</a>
+                <a href="mess.html">Mess</a>
+                <a href="location.html">Location</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin-signin.html" class="btn btn-primary"><i class="fa-solid fa-user-shield" style="margin-right: 0.5rem;"></i> Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <div style="background: var(--surface-color); padding: 3rem 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">World-Class Facilities</h1>
+            <p style="color: var(--text-muted); font-size: 1.125rem;">Designed entirely around a student’s daily routine
+                to maximize comfort and academic performance.</p>
+        </div>
+    </div>
+
+    <main class="container" style="padding: 4rem 1.5rem;">
+        <!-- Rationale: Categorizing amenities visually helps users scan for what matters to them -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+            <div>
+                <h2
+                    style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; display: inline-block;">
+                    Study & Focus</h2>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+                    <li style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div
+                            style="width: 40px; height: 40px; background: #E0E7FF; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fa-solid fa-book-open"></i></div>
+                        <div>
+                            <h4 style="font-size: 1.125rem; font-weight: 600;">24/7 Quiet Study Library</h4>
+                            <p style="color: var(--text-muted); font-size: 0.875rem;">Sound-proofed, individual cubicles
+                                with dedicated charging ports.</p>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div
+                            style="width: 40px; height: 40px; background: #E0E7FF; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fa-solid fa-wifi"></i></div>
+                        <div>
+                            <h4 style="font-size: 1.125rem; font-weight: 600;">Enterprise Wi-Fi</h4>
+                            <p style="color: var(--text-muted); font-size: 0.875rem;">Uncapped 200Mbps symmetrical fiber
+                                internet throughout the building.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h2
+                    style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; display: inline-block;">
+                    Convenience</h2>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+                    <li style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div
+                            style="width: 40px; height: 40px; background: #E0E7FF; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fa-solid fa-shirt"></i></div>
+                        <div>
+                            <h4 style="font-size: 1.125rem; font-weight: 600;">Commercial Laundry Room</h4>
+                            <p style="color: var(--text-muted); font-size: 0.875rem;">Coin-operated automated washers
+                                and dryers. Free ironing stations.</p>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div
+                            style="width: 40px; height: 40px; background: #E0E7FF; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fa-solid fa-broom"></i></div>
+                        <div>
+                            <h4 style="font-size: 1.125rem; font-weight: 600;">Daily Housekeeping</h4>
+                            <p style="color: var(--text-muted); font-size: 0.875rem;">Professional deep cleaning of
+                                rooms and bathrooms every single day.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h2
+                    style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; display: inline-block;">
+                    Recreation</h2>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+                    <li style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div
+                            style="width: 40px; height: 40px; background: #E0E7FF; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fa-solid fa-tv"></i></div>
+                        <div>
+                            <h4 style="font-size: 1.125rem; font-weight: 600;">Common Lounge & TV Room</h4>
+                            <p style="color: var(--text-muted); font-size: 0.875rem;">75" Smart TV with Netflix/Prime
+                                subscriptions, PS5, and bean bags.</p>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div
+                            style="width: 40px; height: 40px; background: #E0E7FF; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fa-solid fa-dumbbell"></i></div>
+                        <div>
+                            <h4 style="font-size: 1.125rem; font-weight: 600;">Fully Equipped Gym</h4>
+                            <p style="color: var(--text-muted); font-size: 0.875rem;">Cardio and weight training
+                                equipment accessible from 5 AM to 11 PM.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="footer-bottom">&copy; 2026 EliteStays Hostel.</div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Single AC - EliteStays</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-building-user"></i> EliteStays
+            </a>
+            <button class="menu-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html" class="active">Rooms</a>
+                <a href="amenities.html">Facilities</a>
+                <a href="mess.html">Mess</a>
+                <a href="location.html">Location</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin-signin.html" class="btn btn-primary"><i class="fa-solid fa-user-shield" style="margin-right: 0.5rem;"></i> Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 3rem 1.5rem;">
+        <!-- Rationale: Immediate visual proof of room quality builds parent trust -->
+        <div class="detail-gallery animate-fade-in" id="room-gallery">
+            <div class="room-img-wrapper" style="grid-row: span 2; width: 100%; height: 100%;">
+                <img src="https://images.unsplash.com/photo-1598928506311-c55dd5802427?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                    alt="Main Room" class="gallery-main"
+                    style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+            </div>
+            <div class="room-img-wrapper" style="width: 100%; height: 100%;">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Bathroom" class="gallery-sub"
+                    style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+            </div>
+            <div class="room-img-wrapper" style="width: 100%; height: 100%;">
+                <img src="https://images.unsplash.com/photo-1522771731478-44fb8ac3bba1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Study Area" class="gallery-sub"
+                    style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+            </div>
+        </div>
+
+        <!-- Rationale: Right column booking card ensures quick path to conversion without scrolling loss -->
+        <div class="detail-content">
+            <div class="room-info">
+                <h1 id="room-title" class="gradient-text"
+                    style="font-size: 2.75rem; margin-bottom: 0.5rem; letter-spacing: -0.02em;">Premium Single AC</h1>
+                <p style="color: var(--text-muted); font-size: 1.125rem; margin-bottom: 2rem;">A private, exceptionally
+                    well-furnished room for maximum focus and comfort.</p>
+
+                <div class="detail-specs" id="room-specs">
+                    <div class="spec-box"
+                        style="background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255, 255, 255, 0.05);"><i
+                            class="fa-solid fa-bed"></i>
+                        <div><strong style="color: var(--text-main);">1 Bed</strong><br><small>Single Occupancy</small>
+                        </div>
+                    </div>
+                    <div class="spec-box"
+                        style="background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255, 255, 255, 0.05);"><i
+                            class="fa-solid fa-wind"></i>
+                        <div><strong style="color: var(--text-main);">AC Available</strong><br><small>Individual
+                                Control</small></div>
+                    </div>
+                    <div class="spec-box"
+                        style="background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255, 255, 255, 0.05);"><i
+                            class="fa-solid fa-shower"></i>
+                        <div><strong style="color: var(--text-main);">Attached Bath</strong><br><small>24/7
+                                Geyser</small></div>
+                    </div>
+                    <div class="spec-box"
+                        style="background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255, 255, 255, 0.05);"><i
+                            class="fa-solid fa-maximize"></i>
+                        <div><strong style="color: var(--text-main);">140 sq.ft</strong><br><small>Spacious
+                                layout</small></div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1rem; color: var(--text-main);">Room Amenities</h3>
+                <ul
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 3rem; color: var(--text-muted);">
+                    <li><i class="fa-solid fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Executive
+                        Work Desk & Chair</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>
+                        Double-door Wardrobe</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>
+                        High-Speed Wi-Fi Router</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Daily
+                        Housekeeping</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>
+                        Mini-Fridge</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--success); margin-right: 0.5rem;"></i>
+                        Electronic Safe</li>
+                </ul>
+
+                <h3 style="margin-bottom: 1rem;">House Rules Highlights</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Security deposit is refunded within 15 days of
+                    official checkout. Outside visitors allowed only in common areas.</p>
+                <a href="rules.html" style="color: var(--primary); font-weight: 500;">Read all policies →</a>
+            </div>
+
+            <aside>
+                <div class="booking-card animate-fade-in"
+                    style="background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem;">
+                        <div>
+                            <div style="font-size: 2.25rem; font-weight: 800; background: linear-gradient(135deg, #60A5FA, #3B82F6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"
+                                id="room-price-card">
+                                ₹18,500</div>
+                            <div
+                                style="color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                                per month</div>
+                        </div>
+                        <span class="badge-limited">Only 2 Left</span>
+                    </div>
+
+                    <div
+                        style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(244, 63, 94, 0.1); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.2); border-radius: var(--radius-sm); font-size: 0.875rem;">
+                        <i class="fa-solid fa-bolt"></i> Electricity billed separately as per actual meter reading.
+                    </div>
+
+                    <form action="booking.html" method="GET" id="detail-booking-form">
+                        <input type="hidden" name="room" value="room-1">
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label
+                                style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem;">Who
+                                is booking?</label>
+                            <select id="detail-user-type" class="form-control" required style="width: 100%;"
+                                onchange="toggleFields('detail')">
+                                <option value="" selected disabled>Select User Type</option>
+                                <option value="student">Student</option>
+                                <option value="parent">Parent/Guardian</option>
+                            </select>
+                        </div>
+
+                        <!-- Student Fields -->
+                        <div class="form-group student-field-detail" style="display:none; margin-bottom: 1rem;">
+                            <label
+                                style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem;">Move-in
+                                Date</label>
+                            <input type="date" id="detail-move-in" class="form-control" style="width: 100%;">
+                        </div>
+                        <div class="form-group student-field-detail" style="display:none; margin-bottom: 1.5rem;">
+                            <label
+                                style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem;">Duration</label>
+                            <select id="detail-duration" class="form-control" style="width: 100%;">
+                                <option value="6">1 Semester (6 Months)</option>
+                                <option value="12">1 Year (2 Semesters) - 10% OFF</option>
+                            </select>
+                        </div>
+
+                        <!-- Parent Fields -->
+                        <div class="form-group parent-field-detail" style="display:none; margin-bottom: 1rem;">
+                            <label
+                                style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem;">Check-in
+                                Date</label>
+                            <input type="date" id="detail-check-in" class="form-control" style="width: 100%;">
+                        </div>
+                        <div class="form-group parent-field-detail" style="display:none; margin-bottom: 1.5rem;">
+                            <label
+                                style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem;">Check-out
+                                Date</label>
+                            <input type="date" id="detail-check-out" class="form-control" style="width: 100%;">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.125rem;" onclick="saveDetailState(event)">Reserve
+                            this Room</button>
+                        <p style="text-align: center; margin-top: 1rem; font-size: 0.75rem; color: var(--text-muted);">
+                            No charge for reserving. Payment required to confirm.</p>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top:none; padding-top:0;">
+                &copy; 2026 EliteStays Hostel. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.toggleFields = function (context) {
+            const isIndex = context === 'index';
+            const userTypeSelect = document.getElementById(isIndex ? 'user-type' : 'detail-user-type');
+            if (!userTypeSelect) return;
+
+            const userType = userTypeSelect.value;
+            const studentFields = document.querySelectorAll(isIndex ? '.student-field' : '.student-field-detail');
+            const parentFields = document.querySelectorAll(isIndex ? '.parent-field' : '.parent-field-detail');
+
+            studentFields.forEach(el => {
+                el.style.display = (userType === 'student') ? (isIndex ? 'flex' : 'block') : 'none';
+                const inputs = el.querySelectorAll('input, select');
+                inputs.forEach(input => input.required = (userType === 'student'));
+            });
+
+            parentFields.forEach(el => {
+                el.style.display = (userType === 'parent') ? (isIndex ? 'flex' : 'block') : 'none';
+                const inputs = el.querySelectorAll('input, select');
+                inputs.forEach(input => input.required = (userType === 'parent'));
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Memory is now exclusively handled centrally by main.js
+        });
+
+        window.saveDetailState = function(event) {
+            event.preventDefault(); // Stop immediate form submission
+            
+            // Validate form
+            const form = document.getElementById('detail-booking-form');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            let payload = {};
+            try {
+                const stored = localStorage.getItem('elite_stays_search_params');
+                if (stored) payload = JSON.parse(stored);
+            } catch(e) {}
+
+            const ut = document.getElementById('detail-user-type').value;
+            payload.userType = ut;
+
+            const roomTitle = document.getElementById('room-title');
+            if (roomTitle) {
+                payload.roomType = roomTitle.innerText;
+            }
+
+            if (ut === 'student') {
+                payload.checkIn = document.getElementById('detail-move-in').value;
+                payload.duration = document.getElementById('detail-duration').value === '6' ? '6 Months' : '12 Months';
+                payload.checkOut = ''; 
+            } else if (ut === 'parent') {
+                payload.checkIn = document.getElementById('detail-check-in').value;
+                payload.checkOut = document.getElementById('detail-check-out').value;
+                payload.duration = ''; 
+            }
+
+            localStorage.setItem('elite_stays_search_params', JSON.stringify(payload));
+            
+            // Redirect manually since we're hijacking submission
+            const urlParams = new URLSearchParams(window.location.search);
+            const roomId = urlParams.get('id') || 'room-1';
+            window.location.href = `booking.html?room=${roomId}`;
+        };
+    </script>
+</body>
+
+</html>

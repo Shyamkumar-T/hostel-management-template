@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location & Transport - EliteStays</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background-color: var(--bg-color);">
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo"><i class="fa-solid fa-building-user"></i> EliteStays</a>
+            <button class="menu-toggle" aria-label="Toggle Menu" id="mobile-menu-btn"><i
+                    class="fa-solid fa-bars"></i></button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="amenities.html">Facilities</a>
+                <a href="mess.html">Mess</a>
+                <a href="location.html" class="active">Location</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin-signin.html" class="btn btn-primary"><i class="fa-solid fa-user-shield" style="margin-right: 0.5rem;"></i> Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <div style="background: var(--surface-color); padding: 3rem 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Commute Effectively</h1>
+            <p style="color: var(--text-muted); font-size: 1.125rem;">Conveniently located just off-campus, with
+                dedicated transit solutions.</p>
+        </div>
+    </div>
+
+    <main class="container" style="padding: 4rem 1.5rem;">
+        <!-- Rationale: Address the "distance from campus" friction point head-on -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+
+            <div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Dedicated Campus Shuttle</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">We operate two private AC shuttles explicitly
+                    for EliteStays residents. Drop-offs and pick-ups are synchronized with standard college timings.</p>
+
+                <div
+                    style="background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; margin-bottom: 3rem;">
+                    <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                        <tr style="background: #F3F4F6;">
+                            <th style="padding: 1rem;">Route</th>
+                            <th style="padding: 1rem;">Departure</th>
+                            <th style="padding: 1rem;">Return</th>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 1rem; font-weight: 500;">Batch 1 (Morning)</td>
+                            <td style="padding: 1rem; color: var(--text-muted);">08:15 AM</td>
+                            <td style="padding: 1rem; color: var(--text-muted);">02:30 PM</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; font-weight: 500;">Batch 2 (Late)</td>
+                            <td style="padding: 1rem; color: var(--text-muted);">10:00 AM</td>
+                            <td style="padding: 1rem; color: var(--text-muted);">05:00 PM</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Proximity to Major Landmarks</h2>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+                    <li
+                        style="display: flex; justify-content: space-between; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border-color);">
+                        <strong style="color: var(--text-main);">Main Engineering Campus</strong>
+                        <span style="color: var(--text-muted);">3.5 km (10 mins)</span>
+                    </li>
+                    <li
+                        style="display: flex; justify-content: space-between; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border-color);">
+                        <strong style="color: var(--text-main);">City Center Metro Station</strong>
+                        <span style="color: var(--text-muted);">1.2 km (5 mins)</span>
+                    </li>
+                    <li
+                        style="display: flex; justify-content: space-between; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border-color);">
+                        <strong style="color: var(--text-main);">Apollo Multi-Specialty Hospital</strong>
+                        <span style="color: var(--text-muted);">2.0 km (7 mins)</span>
+                    </li>
+                    <li
+                        style="display: flex; justify-content: space-between; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border-color);">
+                        <strong style="color: var(--text-main);">AlphaOne Shopping Mall</strong>
+                        <span style="color: var(--text-muted);">1.5 km (5 mins)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Map Stub -->
+            <div
+                style="background: #E5E7EB; border-radius: var(--radius); height: 500px; display: flex; align-items: center; justify-content: center; position: sticky; top: 100px;">
+                <div style="text-align: center; color: var(--text-muted);">
+                    <i class="fa-solid fa-map-location-dot" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                    <p>Interactive Google Maps Embed<br><small>(Waiting for API Key)</small></p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="footer-bottom">&copy; 2026 EliteStays Hostel.</div>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
