@@ -16,14 +16,14 @@
     <!-- Sticky Header -->
     <header class="header">
         <div class="container nav">
-            <a href="index.html" class="logo">
+            <a href="../index.html" class="logo">
                 <i class="fa-solid fa-building-user"></i> EliteStays
             </a>
             <button class="menu-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">
                 <i class="fa-solid fa-bars"></i>
             </button>
             <nav class="nav-links" id="nav-links">
-                <a href="index.html">Home</a>
+                <a href="../index.html">Home</a>
                 <a href="rooms.html" class="active">Rooms</a>
                 <a href="amenities.html">Facilities</a>
                 <a href="mess.html">Mess</a>
@@ -72,8 +72,8 @@
                     style="width: 100%;">
                 <div
                     style="display:flex; justify-content:space-between; font-size:0.875rem; color:var(--text-muted); margin-top:0.5rem;">
-                    <span>₹5,000</span>
-                    <span id="price-val-display">Up to ₹25,000</span>
+                    <span>â‚¹5,000</span>
+                    <span id="price-val-display">Up to â‚¹25,000</span>
                 </div>
             </div>
         </aside>
@@ -222,7 +222,7 @@
             sortSelect.addEventListener('change', renderCatalog);
 
             priceRange.addEventListener('input', (e) => {
-                priceValDisplay.textContent = `Up to ₹${parseInt(e.target.value).toLocaleString('en-IN')}`;
+                priceValDisplay.textContent = `Up to â‚¹${parseInt(e.target.value).toLocaleString('en-IN')}`;
                 renderCatalog();
             });
 
@@ -231,7 +231,7 @@
                 acFilter.checked = false;
                 bathFilters.forEach(cb => cb.checked = false);
                 priceRange.value = 25000;
-                priceValDisplay.textContent = `Up to ₹25,000`;
+                priceValDisplay.textContent = `Up to â‚¹25,000`;
                 sortSelect.value = 'recommended';
                 renderCatalog();
             });

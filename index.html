@@ -8,7 +8,8 @@
     <meta name="description"
         content="A safe, premium, and affordable off-campus hostel. Fully furnished AC rooms, high-quality mess, fast Wi-Fi, and top-tier security.">
 
-    <!-- Rationale: Preloading fonts and using local variables for faster LCP and rendering -->
+    <!-- Rationale: Preloading fonts and local variables; using base href to resolve paths correctly as if index is inside html/ folder -->
+    <base href="html/">
     <link rel="stylesheet" href="../css/index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -19,14 +20,14 @@
     <!-- Rationale: Keeps navigation and "Book Now" CTA constantly available, reducing booking friction -->
     <header class="header">
         <div class="container nav">
-            <a href="index.html" class="logo">
+            <a href="../index.html" class="logo">
                 <i class="fa-solid fa-building-user"></i> EliteStays
             </a>
             <button class="menu-toggle" aria-label="Toggle Menu" id="mobile-menu-btn">
                 <i class="fa-solid fa-bars"></i>
             </button>
             <nav class="nav-links" id="nav-links">
-                <a href="index.html" class="active">Home</a>
+                <a href="../index.html" class="active">Home</a>
                 <a href="rooms.html">Rooms</a>
                 <a href="amenities.html">Facilities</a>
                 <a href="mess.html">Mess</a>
